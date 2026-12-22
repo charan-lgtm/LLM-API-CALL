@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyBuddy - AI Study Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>🎓</span>
+                <h2>StudyBuddy</h2>
+            </div>
+
+            <button class="new-chat-btn" onclick="clearChat()">
+                + New Chat
+            </button>
+
+            <div class="sidebar-info">
+                <h3>Your AI Study Partner</h3>
+                <p>Learn smarter, understand better and grow every day.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Powered by Groq AI</p>
+                <p>StudyBuddy v1.0</p>
+            </div>
+
+        </aside>
+
+
+        
+        <main class="chat-container">
+
+            <header class="chat-header">
+
+                <div>
+                    <h2>AI Study Assistant</h2>
+                    <p class="status">
+                        <span class="status-dot"></span>
+                        Online and ready to help
+                    </p>
+                </div>
+
+            </header>
+
+
+             
+            <section class="chat-messages" id="chatMessages">
+
+                <div class="message bot-message">
+                    <div class="avatar">🎓</div>
+
+                    <div class="message-content">
+                        <h4>StudyBuddy</h4>
+                        <p>
+                            Hello! 👋 Welcome to StudyBuddy.
+                            I'm your AI study assistant.
+                            Ask me anything about Python, DSA,
+                            DBMS, AI or other subjects!
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <footer class="chat-input-area">
+
+                <div class="input-wrapper">
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Ask your study question..."
+                        rows="1"
+                    ></textarea>
+
+                    <button id="sendBtn" onclick="sendMessage()">
+                        Send ➤
+                    </button>
+
+                </div>
+
+                <p class="disclaimer">
+                    StudyBuddy AI can make mistakes. Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
