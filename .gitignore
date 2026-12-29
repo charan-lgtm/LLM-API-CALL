@@ -1,5 +1,15 @@
-
+# Environment variables and API secrets
 .env
+
+# Python virtual environment
 .venv/
+
+# Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Local database and user conversation history
+instance/
+
+# Environment and editor files
+.vscode/

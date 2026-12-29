@@ -8,45 +8,82 @@
 
     <title>StudyBuddy - AI Study Assistant</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
     <div class="app-container">
 
-        
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
 
-            <div class="logo">
-                <span>🎓</span>
-                <h2>StudyBuddy</h2>
+            <div class="sidebar-header">
+
+                <div class="logo">
+                    <span>🎓</span>
+                    <h2>StudyBuddy</h2>
+                </div>
+
+                <button
+                    class="close-sidebar-btn"
+                    id="closeSidebarBtn"
+                    aria-label="Close sidebar"
+                >
+                    ×
+                </button>
+
             </div>
 
-            <button class="new-chat-btn" onclick="clearChat()">
-                + New Chat
+            <button class="new-chat-btn" id="newChatBtn">
+                <span>＋</span>
+                New Chat
             </button>
 
-            <div class="sidebar-info">
-                <h3>Your AI Study Partner</h3>
-                <p>Learn smarter, understand better and grow every day.</p>
+            <div class="history-section">
+
+                <h3>YOUR CONVERSATIONS</h3>
+
+                <div id="chatHistory" class="chat-history">
+
+                    <p class="history-loading">
+                        Loading conversations...
+                    </p>
+
+                </div>
+
             </div>
 
             <div class="sidebar-footer">
+
+                <div class="footer-logo">
+                    🎓 StudyBuddy AI
+                </div>
+
                 <p>Powered by Groq AI</p>
-                <p>StudyBuddy v1.0</p>
+                <p>Your personal learning companion.</p>
+
             </div>
 
         </aside>
 
-
-        
         <main class="chat-container">
 
             <header class="chat-header">
 
-                <div>
-                    <h2>AI Study Assistant</h2>
+                <button
+                    class="menu-btn"
+                    id="menuBtn"
+                    aria-label="Open sidebar"
+                >
+                    ☰
+                </button>
+
+                <div class="header-info">
+                    <h2 id="chatTitle">New Chat</h2>
+
                     <p class="status">
                         <span class="status-dot"></span>
                         Online and ready to help
@@ -55,26 +92,50 @@
 
             </header>
 
-
-             
             <section class="chat-messages" id="chatMessages">
 
-                <div class="message bot-message">
-                    <div class="avatar">🎓</div>
+                <div class="welcome-screen" id="welcomeScreen">
 
-                    <div class="message-content">
-                        <h4>StudyBuddy</h4>
-                        <p>
-                            Hello! 👋 Welcome to StudyBuddy.
-                            I'm your AI study assistant.
-                            Ask me anything about Python, DSA,
-                            DBMS, AI or other subjects!
-                        </p>
+                    <div class="welcome-icon">🎓</div>
+
+                    <h1>Hello, welcome to StudyBuddy!</h1>
+
+                    <p>
+                        Your personal AI study assistant.
+                        What would you like to learn today?
+                    </p>
+
+                    <div class="suggestion-list">
+
+                        <button
+                            class="suggestion"
+                            data-message="Explain Artificial Intelligence in simple words."
+                        >
+                            <span>🤖</span>
+                            Explain Artificial Intelligence
+                        </button>
+
+                        <button
+                            class="suggestion"
+                            data-message="Teach me Python programming from basics."
+                        >
+                            <span>🐍</span>
+                            Learn Python programming
+                        </button>
+
+                        <button
+                            class="suggestion"
+                            data-message="Explain Data Structures and Algorithms."
+                        >
+                            <span>💻</span>
+                            Understand DSA
+                        </button>
+
                     </div>
+
                 </div>
 
             </section>
-
 
             <footer class="chat-input-area">
 
@@ -82,12 +143,16 @@
 
                     <textarea
                         id="userInput"
-                        placeholder="Ask your study question..."
+                        placeholder="Message StudyBuddy..."
                         rows="1"
                     ></textarea>
 
-                    <button id="sendBtn" onclick="sendMessage()">
-                        Send ➤
+                    <button
+                        id="sendBtn"
+                        type="button"
+                        aria-label="Send message"
+                    >
+                        ➤
                     </button>
 
                 </div>
@@ -102,7 +167,14 @@
 
     </div>
 
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
+
 </html>
